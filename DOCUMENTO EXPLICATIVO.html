@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokédex PRO 2026 - Documentación Técnica Algorítmica</title>
+    <!-- Fuentes Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+    <!-- Tema oscuro para el código -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --accent-blue: #3d7dca;
+            --accent-yellow: #ffcb05;
+            --card-bg: #161b22;
+        }
+        * { box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.7;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Orbitron', monospace;
+            color: var(--accent-yellow);
+        }
+        
+        header {
+            background: radial-gradient(circle at 50% 0%, rgba(61,125,202,0.2) 0%, rgba(13,17,23,1) 80%);
+            padding: 6rem 2rem;
+            text-align: center;
+            border-bottom: 2px solid rgba(61,125,202,0.3);
+            animation: fadeInDown 1s ease-out;
+            position: relative;
+        }
+        
+        header h1 {
+            font-size: 3.5rem;
+            margin: 0;
+            text-shadow: 0 0 20px rgba(255, 203, 5, 0.3);
+            letter-spacing: 2px;
+        }
+        
+        header p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            max-width: 650px;
+            margin: 1.5rem auto 0;
+            font-weight: 300;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 3rem;
+            margin-bottom: 4rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .section-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-card h2 {
+            font-size: 2.2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 1rem;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-card p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: #cbd5e1;
+        }
+
+        /* Elementos destacados */
+        .tech-badge {
+            display: inline-block;
+            background: rgba(61,125,202,0.15);
+            color: #60a5fa;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            border: 1px solid rgba(61,125,202,0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Bloques de código */
+        pre[class*="language-"] {
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            margin: 2rem 0 !important;
+            border: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.95rem;
+        }
+
+        code[class*="language-"] {
+            font-family: 'Fira Code', Consolas, Monaco, monospace !important;
+        }
+
+        /* Rejilla de características */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2.5rem;
+        }
+
+        .feature-item {
+            background: rgba(255,255,255,0.02);
+            padding: 2rem;
+            border-radius: 12px;
+            border-top: 4px solid var(--accent-blue);
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.04);
+            border-top-color: var(--accent-yellow);
+        }
+
+        .feature-item h3 {
+            font-size: 1.3rem;
+            margin-top: 0;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .highlight-box {
+            background: rgba(255, 203, 5, 0.05);
+            border-left: 4px solid var(--accent-yellow);
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin: 2rem 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Animaciones base */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Pokédex PRO 2026</h1>
+        <p>Documentación técnica interactiva sobre el funcionamiento arquitectónico, el flujo de datos y los módulos de lógica inteligente.</p>
+        <div style="margin-top: 2rem;">
+            <span class="tech-badge">Node.js</span>
+            <span class="tech-badge">React 19</span>
+            <span class="tech-badge">MySQL</span>
+            <span class="tech-badge">TailwindCSS</span>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- INTRODUCCIÓN -->
+        <section class="section-card observer-item">
+            <h2>🌍 1. Visión General del Proyecto</h2>
+            <p>
+                <strong>Pokédex PRO</strong> es una aplicación Full-Stack de despliegue dinámico que simula el entorno de los juegos tradicionales, adaptado a la web moderna. Su objetivo primordial es interconectar una API global gigantesca y una base de datos local para controlar usuarios, capturas y transferencias.
+            </p>
+            <p>
+                A diferencia de aplicaciones web tradicionales que recargan la página en cada click, este sistema es una <strong>Single Page Application (SPA)</strong>. Significa que, como un videojuego, el esqueleto del código se descarga una sola vez y solo los "datos" viajan silenciosamente por detrás.
+            </p>
+            
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <h3>📊 Pokédex DB & Global</h3>
+                    <p>Consumen tanto la PokeAPI mundial como nuestro almacenamiento en MySQL, integrando filtros y paginación en tiempo real sin saturar la memoria del navegador.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>⚔️ Mi Equipo</h3>
+                    <p>Módulo de progreso del usuario donde sus acciones se reflejan inmediatamente en la BD (ej. subir de nivel, evoluciones algorítmicas o liberar criaturas).</p>
+                </div>
+                <div class="feature-item">
+                    <h3>🏆 Salón de la Fama</h3>
+                    <p>Hace uso de <i>Vistas</i> en SQL nativas para sumar las estadísticas de Forma Competitiva de absolutamente todos los jugadores que habitan el servidor.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- EL MOTOR TRANSACT SQL -->
+        <section class="section-card observer-item">
+            <h2>🔄 2. La Magia de la Mesa de Intercambio</h2>
+            <p>
+                La última gran implementación de la red es la función de <strong>Tradeo</strong> (Mesa de Intercambio). Cuando intercambias un Pokémon con el NPC, ocurren modificaciones cruzadas en la base de datos. Si el sistema simplemente hiciera dos actualizaciones y de repente "se apaga internet" o surge un fallo de servidor mágico, podríamos acabar <i>clonando un Pokémon o borrándolo para siempre de la existencia.</i>
+            </p>
+            
+            <div class="highlight-box">
+                <h4 style="margin-top: 0; color: #ffcb05;">¿Qué es una Transacción Atómica?</h4>
+                <p style="margin: 0; font-size: 0.95rem;">En bases de datos y desarrollo backend estricto, una transacción agrupa múltiples operaciones asegurando que "Ocurren Todas 100% completas o No Ocurre NINGUNA". Actúa como una transferencia bancaria de dinero seguro.</p>
+            </div>
+
+            <p>Así funciona en nuestro Backend con comandos reales de MySQL:</p>
+
+<pre><code class="language-javascript">
+// Controlador de Intercambios (trade.controller.js)
+const realizarTrade = async (req, res) => {
+    const connection = await db.getConnection(); // Pedimos un conducto aislado a la BD
+    
+    try {
+        // 1º Inicia la zona segura (Los datos se congelan)
+        await connection.query('START TRANSACTION');
+
+        // 2º Pasamos tu Pokémon al bot (NPC tiene el ID 2)
+        await connection.query(
+            'UPDATE pokemon_entrenador SET entrenador_id = 2 WHERE id = ?',
+            [pokemonUsuarioId]
+        );
+
+        // 3º Pasamos el Pokémon del bot a ti (Tu usuario tiene el ID 1)
+        await connection.query(
+            'UPDATE pokemon_entrenador SET entrenador_id = 1 WHERE id = ?',
+            [pokemonNpcId]
+        );
+
+        // 4º Si llegamos aquí sin errores en las líneas anteriores, ¡SE GUARDAN FIRMEMENTE!
+        await connection.query('COMMIT');
+        
+        res.json({ success: true, message: 'Intercambio correcto' });
+
+    } catch (error) {
+        // 🚨 Si hubo el más mínimo fallo, se activa la bomba de humo 🚨
+        await connection.query('ROLLBACK');
+        
+        console.error('El intercambio falló, los Pokémon vuelven con su dueño original');
+        res.status(500).json({ success: false, message: 'Fallo crítico prevenido.' });
+        
+    } finally {
+        connection.release(); // Soltamos el conducto libre para otro usuario
+    }
+};
+</code></pre>
+        </section>
+
+        <!-- GENERACIÓN AUTOMÁTICA -->
+        <section class="section-card observer-item">
+            <h2>🤖 3. Inteligencia del Bot Generador (NPC)</h2>
+            <p>
+                Para mantener la "Mesa de Intercambio" infinita en su uso y siempre atractiva, hemos creado un sistema de auto-reposición. Si el jugador le da al botón "Renovar", el servidor asimilará que el bot abandonó el lugar y llegó alguien nuevo con 6 criaturas totalmente frescas y únicas.
+            </p>
+            <p>
+                Para hacer esto posible de manera natural, el servidor acude directamente al servidor madre (<i>PokeAPI</i>), saca nombres y caras aleatorias, genera "estadísticas biológicas" (Ataque, Defensa, Nivel) vía matemáticas Random, y las guarda a nombre del NPC.
+            </p>
+
+<pre><code class="language-javascript">
+// Generación dinámica en el endpoint GET /api/trade/equipos
+if (refresh === 'true') {
+    // Fulminamos al viejo equipo del Bot
+    await db.query('DELETE FROM pokemon_entrenador WHERE entrenador_id = 2');
+}
+
+// Reconstruímos al equipo si el Bot no tiene Pokémon
+if (npcPokemon.length === 0) {
+    // Traemos de Internet a ~1000 Pokémon base en 1 sola llamada rápida
+    const fetchRes = await fetch('https://pokeapi.co/api/v2/pokemon?limit=1000');
+    const data = await fetchRes.json();
+
+    for (let i = 0; i < 6; i++) {
+        // Extraemos a 6 ganadores aleatorios y su índice representativo
+        const randIndex = Math.floor(Math.random() * 1000);
+        const pokename = data.results[randIndex].name;
+        const pokeId = randIndex + 1; // Para que la imagen encaje a la perfección
+        
+        // Lo grabamos como capturado a nombre del NPC
+        await db.query(
+            `INSERT INTO pokemon_entrenador (entrenador_id, pokemon_id, nombre, nivel, ataque)
+             VALUES (2, ?, ?, ?, ?)`,
+             [pokeId, pokename, Math.floor(Math.random()*50)+5, Math.floor(Math.random()*100)+20]
+        );
+    }
+}
+</code></pre>
+        </section>
+
+        <!-- UI / Reactividad JSX -->
+        <section class="section-card observer-item">
+            <h2>📱 4. La Capa Frontal Reactiva (React)</h2>
+            <p>
+                En la web de siempre, apretar un botón recarga toda la pantalla quedando en blanco un segundo. Usando <strong>React</strong> bajo la capa de compilación ultra-rápida de <strong>Vite</strong>, fragmentamos toda la web en pequeños "componentes" que se actualizan sólo si sus datos cambian.
+            </p>
+            <p>
+                En este ejemplo con la <code>TradeDesk</code>, usamos <strong>Estados</strong> para ver quién pulsa qué, y renderizar visualmente bordes brillantes sobre los elementos seleccionados al instante.
+            </p>
+
+<pre><code class="language-jsx">
+// En TradeDesk.jsx
+export default function TradeDesk({ onNotify }) {
+    // Almacenamos lo que se ha clickeado sin borrar el HTML general
+    const [selectedUsuario, setSelectedUsuario] = useState(null);
+    const [selectedNpc, setSelectedNpc] = useState(null);
+
+    return (
+        &lt;div className="grid grid-cols-2"&gt;
+            {equipos.usuario.map(p =&gt; (
+                {/* Cuando le dás click, ese Pokémon pasa a estar en la mira de "Seleccionado" */}
+                &lt;div 
+                    onClick={() =&gt; setSelectedUsuario(p)}
+                    // TailwindCSS genera estilos si es el seleccionado para que haga efecto NEÓN
+                    className={`tarjeta-pokemon ${
+                        selectedUsuario?.id === p.id 
+                            ? 'bg-blue-900 border-blue-400 shadow-neon' 
+                            : 'bg-gray-900'
+                    }`}
+                &gt;
+                    &lt;img src={`https://raw.github.../${p.pokemon_id}.png`} alt={p.nombre} /&gt;
+                    &lt;p&gt;{p.nombre}&lt;/p&gt;
+                &lt;/div&gt;
+            ))}
+        &lt;/div&gt;
+    );
+}
+</code></pre>
+            <p>
+                Todo está entrelazado mediante utilidades <strong>TailwindCSS</strong>, permitiéndonos maquetar elementos sofisticados y "responsive" (que se adaptan a móviles y pantallas enormes) dictando directamente la clase requerida en cada etiqueta HTML.
+            </p>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>Documentación generada automáticamente para Pokédex PRO 2026. <br> Diseñado para entornos educativos y corporativos.</p>
+    </footer>
+
+    <!-- Script para animaciones On-Scroll -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.15
+            });
+
+            document.querySelectorAll('.observer-item').forEach(card => {
+                observer.observe(card);
+            });
+        });
+    </script>
+
+    <!-- Syntax Highlighting Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js"></script>
+</body>
+</html>
